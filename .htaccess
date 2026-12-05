@@ -1,0 +1,4 @@
+# Apache：禁止直接访问配置和公共函数文件
+<FilesMatch "^(config|lib)\.php$">
+    Require all denied
+</FilesMatch>

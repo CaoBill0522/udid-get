@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="format-detection" content="telephone=no">
+  <meta name="referrer" content="no-referrer">
+  <meta name="robots" content="noindex">
+  <title>代客获取 UDID</title>
+  <link rel="stylesheet" href="assets/style.css?v=7">
+</head>
+<body>
+  <header class="bar">
+    <div class="bar-inner">
+      <a class="brand" href="./">
+        <svg class="brand-mark" viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="1.5" width="14" height="21" rx="3.5" fill="none" stroke="currentColor" stroke-width="1.8"/><rect x="9.5" y="3.6" width="5" height="1.6" rx=".8" fill="currentColor"/></svg>
+        UDID
+      </a>
+      <a class="bar-link" href="./">返回首页</a>
+    </div>
+  </header>
+
+  <main class="page">
+    <header class="page-head">
+      <h1>代客获取</h1>
+      <p>生成链接发给客户，客户安装后，设备信息自动出现在这里。</p>
+    </header>
+
+    <!-- 生成 -->
+    <section id="create" class="panel">
+      <button type="button" class="btn primary big" id="new">生成代客链接</button>
+      <p class="hint center">24 小时内有效 · 最多 20 台设备 · 端到端加密，服务器无法查看</p>
+      <p class="hint error-text" id="create-error" hidden></p>
+    </section>
+
+    <section id="recent" class="panel" hidden>
+      <div class="panel-head">
+        <h2>本机最近生成的链接</h2>
+        <button type="button" class="link" id="forget">清除本机记录</button>
+      </div>
+      <ul class="recent-list" id="recent-list"></ul>
+    </section>
+
+    <!-- 某个链接 -->
+    <div id="session" hidden>
+      <section class="panel">
+        <h2>发给客户的链接</h2>
+        <div class="linkbox">
+          <input type="text" id="cust-link" readonly aria-label="客户链接">
+          <button type="button" class="btn primary" id="copy-link">复制</button>
+        </div>
+        <p class="hint" id="link-meta"></p>
+      </section>
+
+      <section class="panel">
+        <div class="panel-head">
+          <h2>收到的设备 <span id="count" class="count"></span></h2>
+          <span class="poll" id="poll-status"></span>
+        </div>
+        <p class="hint first" id="empty">还没有设备，客户安装后会自动显示。</p>
+        <div id="devices"></div>
+        <div class="actions" id="dev-actions" hidden>
+          <button type="button" class="btn primary" id="copy-all">复制全部</button>
+          <button type="button" class="btn" id="export">导出 Apple 设备列表</button>
+        </div>
+      </section>
+
+      <section class="panel">
+        <h2>保存这个页面</h2>
+        <p class="hint first">本页地址包含解密密钥，丢失后无法找回结果。请收藏或复制保存，不要发给别人。</p>
+        <div class="actions">
+          <button type="button" class="btn" id="copy-self">复制本页地址</button>
+          <a class="btn" href="merchant.html">生成新链接</a>
+        </div>
+        <div class="actions">
+          <button type="button" class="btn" id="close">停止收集</button>
+          <button type="button" class="btn danger" id="delete">删除记录</button>
+        </div>
+        <p class="hint" id="retention"></p>
+      </section>
+    </div>
+
+    <section id="gone" class="panel notice-error" hidden>
+      <h2>记录不存在</h2>
+      <p>这条代客记录已被删除，或超过保留期被自动清理。</p>
+      <div class="actions"><a class="btn" href="merchant.html">生成新链接</a></div>
+    </section>
+
+    <section id="unsupported" class="panel notice-error" hidden>
+      <h2>浏览器不支持</h2>
+      <p>当前浏览器不支持加密功能，请用最新版 Chrome、Safari 或 Edge 打开，并确认网址是 https 开头。</p>
+    </section>
+
+  </main>
+
+  <script src="assets/devices.js?v=7"></script>
+  <script src="assets/common.js?v=7"></script>
+  <script src="assets/merchant.js?v=7"></script>
+</body>
+</html>

@@ -1,0 +1,5 @@
+# 最小 OpenSSL 配置：部分环境缺少系统 openssl.cnf 时，生成临时密钥会失败，用它兜底。
+[ req ]
+default_bits = 2048
+distinguished_name = req_dn
+[ req_dn ]

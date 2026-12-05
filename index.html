@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="format-detection" content="telephone=no">
+  <meta name="referrer" content="no-referrer">
+  <meta name="description" content="在 iPhone、iPad 上一键获取 UDID、设备型号、系统版本和序列号。">
+  <meta name="theme-color" content="#f5f5f7" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#000000" media="(prefers-color-scheme: dark)">
+  <title>获取 iPhone UDID</title>
+  <link rel="stylesheet" href="assets/style.css?v=7">
+</head>
+<body>
+  <header class="bar">
+    <div class="bar-inner">
+      <a class="brand" href="./">
+        <svg class="brand-mark" viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="1.5" width="14" height="21" rx="3.5" fill="none" stroke="currentColor" stroke-width="1.8"/><rect x="9.5" y="3.6" width="5" height="1.6" rx=".8" fill="currentColor"/></svg>
+        UDID
+      </a>
+      <a class="bar-link" id="merchant-entry" href="merchant.html">商家代客获取</a>
+    </div>
+  </header>
+
+  <main>
+    <!-- 首屏 -->
+    <section class="hero" id="start">
+      <div class="hero-inner">
+        <div class="hero-text">
+          <h1>获取 iPhone UDID</h1>
+          <p class="lead">安装一个描述文件，30 秒查看 UDID、型号和序列号。</p>
+
+          <section id="invite" class="callout invite" hidden>
+            <strong id="invite-title"></strong>
+            <p id="invite-text"></p>
+          </section>
+          <section id="env" class="callout notice" hidden></section>
+
+          <button type="button" class="btn primary big" id="get">获取 UDID</button>
+          <ul class="facts">
+            <li>不保存任何数据</li>
+            <li>描述文件不会留在手机上</li>
+            <li>无需安装 App</li>
+          </ul>
+        </div>
+        <div class="hero-device" aria-hidden="true">
+          <div class="phone"><img src="assets/guide/result.jpg?v=2" alt="" width="600" height="1305"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 解析失败 -->
+    <section id="error" class="wrap" hidden>
+      <div class="callout notice-error">
+        <strong>没有读取到设备信息</strong>
+        <p>请重试一次。仍然失败的话，请用 Safari 打开本页。</p>
+        <button type="button" class="btn" id="error-retry">重试</button>
+      </div>
+    </section>
+
+    <!-- 安装步骤 -->
+    <section class="steps-section" id="guide">
+      <div class="wrap">
+        <div class="section-head">
+          <h2>安装步骤</h2>
+          <p>点击“获取 UDID”后，按图操作即可。</p>
+        </div>
+      </div>
+      <ol class="steps">
+        <li class="step" data-step="1">
+          <div class="phone">
+            <img src="assets/guide/step1.jpg?v=2" alt="Safari 弹窗：是否允许下载配置描述文件" width="600" height="1305" loading="lazy">
+            <span class="tap" style="--x:85.6%;--y:51.9%"></span>
+          </div>
+          <div class="step-text">
+            <span class="num">1</span>
+            <h3>允许下载</h3>
+            <p>点“允许”，再点“关闭”。</p>
+          </div>
+        </li>
+        <li class="step" data-step="2">
+          <div class="phone">
+            <img src="assets/guide/step3.jpg?v=2" alt="设置 App 顶部的“已下载描述文件”" width="600" height="1305" loading="lazy">
+            <span class="tap wide" style="--x:47%;--y:36.5%;--w:88%"></span>
+          </div>
+          <div class="step-text">
+            <span class="num">2</span>
+            <h3>打开“设置”</h3>
+            <p>点顶部的“已下载描述文件”。</p>
+          </div>
+        </li>
+        <li class="step" data-step="3">
+          <div class="phone">
+            <img src="assets/guide/step4.jpg?v=2" alt="安装描述文件页面，右上角的“安装”按钮" width="600" height="1305" loading="lazy">
+            <span class="tap" style="--x:87.3%;--y:11.5%"></span>
+          </div>
+          <div class="step-text">
+            <span class="num">3</span>
+            <h3>点击“安装”</h3>
+            <p>点右上角“安装”，输入锁屏密码。</p>
+          </div>
+        </li>
+        <li class="step" data-step="4">
+          <div class="phone">
+            <img src="assets/guide/step5.jpg?v=2" alt="确认安装描述文件的弹窗" width="600" height="1305" loading="lazy">
+            <span class="tap" style="--x:68.4%;--y:55.7%"></span>
+          </div>
+          <div class="step-text">
+            <span class="num">4</span>
+            <h3>确认安装</h3>
+            <p>再点一次“安装”。</p>
+          </div>
+        </li>
+        <li class="step" data-step="5">
+          <div class="phone">
+            <img src="assets/guide/result.jpg?v=2" alt="安装完成后 Safari 中显示的设备信息" width="600" height="1305" loading="lazy">
+          </div>
+          <div class="step-text">
+            <span class="num">5</span>
+            <h3>查看结果</h3>
+            <p>自动回到 Safari，显示设备信息。</p>
+          </div>
+        </li>
+      </ol>
+      <div class="wrap">
+        <p class="hint center" id="stuck" hidden>装完没有跳回来？回到 Safari 刷新本页。描述文件需在下载后 8 分钟内安装。</p>
+      </div>
+    </section>
+
+    <!-- 结果 -->
+    <section id="result" class="wrap result" hidden>
+      <div class="result-head">
+        <svg class="result-glyph" viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="1.5" width="14" height="21" rx="3.5" fill="none" stroke="currentColor" stroke-width="1.4"/><rect x="9.5" y="3.6" width="5" height="1.6" rx=".8" fill="currentColor"/></svg>
+        <div>
+          <h1 id="result-model"></h1>
+          <p id="result-sub"></p>
+        </div>
+      </div>
+      <p id="sync-note" class="sync-note" hidden></p>
+      <div class="card">
+        <dl id="fields" class="fields"></dl>
+      </div>
+      <div class="actions">
+        <button type="button" class="btn primary" id="copy-all">复制全部</button>
+        <button type="button" class="btn" id="again">重新获取</button>
+      </div>
+      <p class="hint center">
+        <span id="result-hint">信息只显示在你的浏览器里，服务器不保存。</span>
+        <button type="button" class="link" id="clear">清除记录</button>
+      </p>
+    </section>
+
+    <!-- 常见问题 -->
+    <section class="wrap faq" id="faq">
+      <h2>常见问题</h2>
+      <details>
+        <summary>安全吗？</summary>
+        <p>描述文件只读取 UDID、型号、系统版本和序列号，不包含证书、VPN 或任何管理权限。信息直接返回到你的浏览器，服务器不保存。</p>
+      </details>
+      <details>
+        <summary>描述文件会留在手机上吗？</summary>
+        <p>不会。安装完成后会自动消失，不需要手动删除。</p>
+      </details>
+      <details>
+        <summary>点了没反应，或者装不上？</summary>
+        <p>请用 iPhone 自带的 Safari 打开本页，微信、QQ 里打开无法下载描述文件。下载后需在 8 分钟内安装，超时会被系统自动删除。</p>
+      </details>
+    </section>
+  </main>
+
+  <script src="assets/devices.js?v=7"></script>
+  <script src="assets/common.js?v=7"></script>
+  <script src="assets/app.js?v=7"></script>
+</body>
+</html>
