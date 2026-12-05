@@ -157,3 +157,7 @@ curl -i -X POST --data-binary @device.p7s http://127.0.0.1:8099/receive.php
 - **新机型**：在 `assets/devices.js` 补一行。标识符可以从 Xcode 模拟器的设备描述里查到：`/Library/Developer/CoreSimulator/Profiles/DeviceTypes/*.simdevicetype/Contents/Resources/profile.plist` 中的 `modelIdentifier`。查不到的机型页面会直接显示标识符。
 - **步骤截图**：用 iOS 模拟器（简体中文、浅色模式）截取，宽 600px JPEG。更换截图后，`index.html` 中 `.tap` 标记的 `--x` / `--y` 是点击位置在截图中的百分比。
 - **系统版本**：设备返回的是内部版本号（如 `24A434`），页面按前缀推出主版本（22 → iOS 18，23 → iOS 26，24 → iOS 27），并结合 Safari 版本号补全小版本。
+
+## 许可证
+
+[MIT](LICENSE)
